@@ -21,7 +21,7 @@ fi
 
 REMOTE="$OAV_SSH_USER@$OAV_SSH_HOST:$OAV_SSH_PATH"
 SSH="$OAV_SSH_USER@$OAV_SSH_HOST"
-EXCLUDE=(--exclude='.git' --exclude='node_modules' --exclude='.DS_Store' --exclude='.env' --exclude='_backup-templates' --exclude='.claude' --exclude='.vscode' --exclude='.idea')
+EXCLUDE=(--exclude='.git' --exclude='node_modules' --exclude='.DS_Store' --exclude='.env' --exclude='_backup-templates' --exclude='.claude' --exclude='.vscode' --exclude='.idea' --exclude='.cursor' --exclude='CLAUDE.md' --exclude='STATUS.md' --exclude='CHANGELOG.md' --exclude='README.md' --exclude='deploy.sh')
 
 # ── 1. Pull server → local (patterns, parts, templates) ────────────────────
 echo "Pulling server files to local (parts, templates, patterns)..."
