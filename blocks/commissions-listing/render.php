@@ -29,6 +29,7 @@ endif;
 
 $categories      = dc26_get_commissions_categories();
 $member_link_map = dc26_commissions_member_permalink_map();
+$page_links      = dc26_commissions_page_links();
 ?>
 
 <div <?php echo $anchor; ?>class="<?php echo esc_attr( $class_name ); ?>">
@@ -60,7 +61,17 @@ $member_link_map = dc26_commissions_member_permalink_map();
                     <article class="dc26-commission">
 
                         <div class="dc26-commission__label">
-                            <h3 class="dc26-commission__title"><?php echo esc_html( $commission_name ); ?></h3>
+                            <?php $commission_page = $page_links[ sanitize_title( $commission_name ) ] ?? ''; ?>
+                            <h3 class="dc26-commission__title">
+                                <?php if ( '' !== $commission_page ) : ?>
+                                    <a class="dc26-commission__title-link" href="<?php echo esc_url( home_url( $commission_page ) ); ?>">
+                                        <?php echo esc_html( $commission_name ); ?>
+                                        <svg class="dc26-commission__title-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
+                                    </a>
+                                <?php else : ?>
+                                    <?php echo esc_html( $commission_name ); ?>
+                                <?php endif; ?>
+                            </h3>
                         </div>
 
                         <div class="dc26-commission__content">

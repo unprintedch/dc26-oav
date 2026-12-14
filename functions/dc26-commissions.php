@@ -201,3 +201,22 @@ if ( ! function_exists( 'dc26_get_commissions_categories' ) ) {
         return $normalized;
     }
 }
+
+if ( ! function_exists( 'dc26_commissions_page_links' ) ) {
+    /**
+     * Liens optionnels du nom d'une commission vers sa page de documentation.
+     * Clé = nom de la commission passé dans sanitize_title() (insensible aux accents,
+     * apostrophes et à la casse) ; valeur = URL relative au site ou absolue.
+     * Extensible via le filtre `dc26_commissions_page_links`.
+     *
+     * @return array<string, string>
+     */
+    function dc26_commissions_page_links(): array {
+        return (array) apply_filters(
+            'dc26_commissions_page_links',
+            [
+                'commission-de-legalite' => '/documentation/commission-de-legalite/',
+            ]
+        );
+    }
+}

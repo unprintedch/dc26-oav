@@ -166,3 +166,19 @@
         gap: 0.4rem;
     }
 }
+
+.dc26-commission__title-link {
+	color: inherit;
+	text-decoration: none;
+}
+
+.dc26-commission__title-link:hover,
+.dc26-commission__title-link:focus-visible {
+	text-decoration: underline;
+}
+
+.dc26-commission__title-icon {
+	display: inline-block;
+	margin-left: 0.35em;
+	vertical-align: -0.1em;
+}
