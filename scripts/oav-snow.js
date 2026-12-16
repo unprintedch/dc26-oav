@@ -20,6 +20,17 @@ function initSnow(marker) {
 	const pctx = pile.getContext("2d");
 
 	let w = 0, h = 0, dpr = 1, flakes = [], raf = 0;
+
+	// Flocon doux : sprite à bord dégradé, dessiné une seule fois
+	const sprite = document.createElement("canvas");
+	sprite.width = sprite.height = 32;
+	const sctx = sprite.getContext("2d");
+	const grad = sctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+	grad.addColorStop(0, "rgba(255,255,255,1)");
+	grad.addColorStop(0.35, "rgba(255,255,255,0.7)");
+	grad.addColorStop(1, "rgba(255,255,255,0)");
+	sctx.fillStyle = grad;
+	sctx.fillRect(0, 0, 32, 32);
 	let mask = null, heap = null, box = null; // collision logo
 
 	function buildMask() {
@@ -64,12 +75,12 @@ function initSnow(marker) {
 		return {
 			x: Math.random() * w,
 			y: anywhere ? Math.random() * h : -10,
-			r: 1 + Math.random() * 3,
-			vy: 0.4 + Math.random() * 1.1,
-			amp: 8 + Math.random() * 22,
+			r: 1 + Math.random() * 2.6,
+			vy: 0.15 + Math.random() * 0.4,
+			amp: 10 + Math.random() * 24,
 			ph: Math.random() * Math.PI * 2,
-			sp: 0.003 + Math.random() * 0.01,
-			a: 0.5 + Math.random() * 0.5,
+			sp: 0.0008 + Math.random() * 0.0025,
+			a: 0.4 + Math.random() * 0.45,
 		};
 	}
 
@@ -102,7 +113,6 @@ function initSnow(marker) {
 	function frame(t) {
 		ctx.clearRect(0, 0, w, h);
 		ctx.drawImage(pile, 0, 0, w, h);
-		ctx.fillStyle = "#fff";
 		for (const f of flakes) {
 			const dy = f.vy * (f.r / 2.5 + 0.4);
 			const x = f.x + Math.sin(t * f.sp + f.ph) * f.amp;
@@ -122,9 +132,8 @@ function initSnow(marker) {
 				continue;
 			}
 			ctx.globalAlpha = f.a;
-			ctx.beginPath();
-			ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
-			ctx.fill();
+			const d = f.r * 3.2; // le halo du sprite déborde du flocon
+			ctx.drawImage(sprite, x - d / 2, f.y - d / 2, d, d);
 		}
 		ctx.globalAlpha = 1;
 		raf = requestAnimationFrame(frame);
