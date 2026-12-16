@@ -1,29 +1,35 @@
 /*
- * Style de bloc « Givré » (core/group) : givre sur les bords, comme une vitre.
- * Le centre reste clair ; le flou se concentre sur le pourtour et s'estompe vers l'intérieur.
- * Largeur du givre réglable : --frost-width (défaut 48px).
+ * Style de bloc « Givré » (core/group) : vitre givrée.
+ * - ::before : bord dépoli (flou) qui s'estompe vers le centre
+ * - ::after  : flocons / cristaux de glace en motif, sur le pourtour seulement
+ * Réglages : --frost-width (flou, défaut 36px) ; --ice-width (motifs, défaut 56px).
  */
 .wp-block-group.is-style-frosted {
-	--frost-width: 48px;
+	--frost-width: 36px;
+	--ice-width: 56px;
 	position: relative;
 	isolation: isolate;
-	border: 1px solid color-mix(in srgb, var(--wp--preset--color--white) 75%, transparent);
-	border-radius: 12px;
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--white) 60%, transparent);
+	border-radius: 10px;
 	box-shadow:
-		inset 0 0 var(--frost-width) color-mix(in srgb, var(--wp--preset--color--white) 60%, transparent),
+		inset 0 0 22px color-mix(in srgb, var(--wp--preset--color--white) 34%, transparent),
 		0 8px 32px color-mix(in srgb, var(--wp--preset--color--gray-dark) 18%, transparent);
 }
 
-.wp-block-group.is-style-frosted::before {
+.wp-block-group.is-style-frosted::before,
+.wp-block-group.is-style-frosted::after {
 	content: "";
 	position: absolute;
 	inset: 0;
-	z-index: -1;
 	border-radius: inherit;
 	pointer-events: none;
-	background-color: color-mix(in srgb, var(--wp--preset--color--white) 45%, transparent);
-	-webkit-backdrop-filter: blur(18px) saturate(150%);
-	backdrop-filter: blur(18px) saturate(150%);
+}
+
+.wp-block-group.is-style-frosted::before {
+	z-index: -2;
+	background-color: color-mix(in srgb, var(--wp--preset--color--white) 22%, transparent);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
 	-webkit-mask-image:
 		linear-gradient(to bottom, #000, transparent var(--frost-width)),
 		linear-gradient(to top, #000, transparent var(--frost-width)),
@@ -34,4 +40,20 @@
 		linear-gradient(to top, #000, transparent var(--frost-width)),
 		linear-gradient(to right, #000, transparent var(--frost-width)),
 		linear-gradient(to left, #000, transparent var(--frost-width));
+}
+
+.wp-block-group.is-style-frosted::after {
+	z-index: -1;
+	background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cdefs%3E%3Cg id='k' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cg transform='rotate(0)'%3E%3Cline x1='0' y1='-15' x2='0' y2='15'/%3E%3Cpolyline points='-5,-11 0,-6.5 5,-11'/%3E%3Cpolyline points='-5,11 0,6.5 5,11'/%3E%3Cpolyline points='-3.2,-3.6 0,-0.6 3.2,-3.6'/%3E%3C/g%3E%3Cg transform='rotate(60)'%3E%3Cline x1='0' y1='-15' x2='0' y2='15'/%3E%3Cpolyline points='-5,-11 0,-6.5 5,-11'/%3E%3Cpolyline points='-5,11 0,6.5 5,11'/%3E%3Cpolyline points='-3.2,-3.6 0,-0.6 3.2,-3.6'/%3E%3C/g%3E%3Cg transform='rotate(120)'%3E%3Cline x1='0' y1='-15' x2='0' y2='15'/%3E%3Cpolyline points='-5,-11 0,-6.5 5,-11'/%3E%3Cpolyline points='-5,11 0,6.5 5,11'/%3E%3Cpolyline points='-3.2,-3.6 0,-0.6 3.2,-3.6'/%3E%3C/g%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23k' transform='translate(34 40) rotate(0) scale(1.25)' opacity='0.95'/%3E%3Cuse href='%23k' transform='translate(130 26) rotate(20) scale(0.7)' opacity='0.85'/%3E%3Cuse href='%23k' transform='translate(96 100) rotate(35) scale(0.95)' opacity='0.9'/%3E%3Cuse href='%23k' transform='translate(186 112) rotate(10) scale(1.35)' opacity='0.95'/%3E%3Cuse href='%23k' transform='translate(40 168) rotate(50) scale(0.75)' opacity='0.85'/%3E%3Cuse href='%23k' transform='translate(138 184) rotate(5) scale(0.6)' opacity='0.8'/%3E%3Cuse href='%23k' transform='translate(196 36) rotate(40) scale(0.55)' opacity='0.8'/%3E%3Ccircle cx='70' cy='70' r='1.5' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='160' cy='70' r='1.5' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='16' cy='110' r='1.5' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='82' cy='22' r='1.5' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='112' cy='160' r='1.5' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='170' cy='170' r='1.5' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='200' cy='80' r='1.5' fill='%23fff' opacity='.8'/%3E%3C/svg%3E");
+	background-size: 220px 220px;
+	-webkit-mask-image:
+		linear-gradient(to bottom, #000, transparent var(--ice-width)),
+		linear-gradient(to top, #000, transparent var(--ice-width)),
+		linear-gradient(to right, #000, transparent var(--ice-width)),
+		linear-gradient(to left, #000, transparent var(--ice-width));
+	mask-image:
+		linear-gradient(to bottom, #000, transparent var(--ice-width)),
+		linear-gradient(to top, #000, transparent var(--ice-width)),
+		linear-gradient(to right, #000, transparent var(--ice-width)),
+		linear-gradient(to left, #000, transparent var(--ice-width));
 }
