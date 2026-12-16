@@ -6,8 +6,21 @@
 	text-align: center;
 }
 
-.dc26-snow {
+.dc26-snow-placeholder__logo {
+	max-width: 240px;
+	background: var(--wp--preset--color--primary);
+	padding: var(--wp--preset--spacing--40);
+}
+
+/* Sans logo : le bloc ne prend aucune place */
+.dc26-snow:not(.dc26-snow--logo) {
 	display: none;
+}
+
+.dc26-snow__logo {
+	display: block;
+	width: 100%;
+	height: auto;
 }
 
 .dc26-snow__canvas {

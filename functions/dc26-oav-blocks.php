@@ -27,6 +27,34 @@ add_action('init', function (): void {
         'name'  => 'sitemap',
         'label' => __('Plan du site', 'dc26-oav'),
     ]);
+
+    register_block_style('core/group', [
+        'name'  => 'frosted',
+        'label' => __('Givré', 'dc26-oav'),
+    ]);
+});
+
+/**
+ * La palette enregistrée par le Site Editor (styles globaux en base) remplace
+ * celle de theme.json : on y garantit la présence des couleurs ajoutées au
+ * thème après coup (ici « gold »), sans toucher à la base de données.
+ */
+add_filter('wp_theme_json_data_user', function (WP_Theme_JSON_Data $theme_json): WP_Theme_JSON_Data {
+    $data    = $theme_json->get_data();
+    $palette = $data['settings']['color']['palette']['theme'] ?? null;
+    if (!is_array($palette)) {
+        return $theme_json;
+    }
+    foreach ($palette as $color) {
+        if (($color['slug'] ?? '') === 'gold') {
+            return $theme_json;
+        }
+    }
+    $palette[] = ['color' => '#e3b648', 'name' => 'Gold', 'slug' => 'gold'];
+    return $theme_json->update_with([
+        'version'  => $data['version'] ?? 3,
+        'settings' => ['color' => ['palette' => ['theme' => $palette]]],
+    ]);
 });
 
 // Échappe une valeur TEXT pour l'inclure dans un fichier .ics (RFC 5545 §3.3.11).
