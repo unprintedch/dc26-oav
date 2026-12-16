@@ -1,0 +1,17 @@
+{
+  "name": "dc26/snow",
+  "title": "Neige",
+  "description": "Neige qui tombe : sur le bloc Couverture qui le contient, sinon sur toute la page.",
+  "category": "dc26",
+  "icon": "star-filled",
+  "keywords": ["neige", "snow", "fêtes", "hiver", "animation"],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php",
+    "blockVersion": 3
+  },
+  "supports": {
+    "anchor": false,
+    "customClassName": false
+  }
+}

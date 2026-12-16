@@ -1,0 +1,25 @@
+.dc26-snow-placeholder {
+	padding: var(--wp--preset--spacing--40);
+	border: 1px dashed var(--wp--preset--color--gray-cold);
+	border-radius: 4px;
+	color: var(--wp--preset--color--gray-text);
+	text-align: center;
+}
+
+.dc26-snow {
+	display: none;
+}
+
+.dc26-snow__canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 1;
+}
+
+.dc26-snow__canvas.is-fixed {
+	position: fixed;
+	z-index: 50;
+}

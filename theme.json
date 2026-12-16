@@ -99,6 +99,11 @@
 					"color": "#ffffff",
 					"name": "White",
 					"slug": "white"
+				},
+				{
+					"color": "#e3b648",
+					"name": "Gold",
+					"slug": "gold"
 				}
 			]
 		},
