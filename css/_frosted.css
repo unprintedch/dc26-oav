@@ -2,7 +2,7 @@
  * Style de bloc « Givré » (core/group) : vitre givrée.
  * - ::before : bord dépoli (flou) qui s'estompe vers le centre
  * - ::after  : flocons / cristaux de glace en motif, sur le pourtour seulement
- * Sur une Couverture : givre sur tout le pourtour (au-dessus de l'image, sous le contenu).
+ * Sur une Couverture : bord givré sur tout le pourtour, sans les motifs (au-dessus de l'image, sous le contenu).
  * Réglages : --frost-width (flou, défaut 36px) ; --ice-width (motifs, défaut 56px).
  */
 .is-style-frosted:is(.wp-block-group, .wp-block-cover) {
@@ -62,17 +62,16 @@
 /* Couverture : cadre givré plein pourtour, au-dessus de l'image et sous le contenu */
 .wp-block-cover.is-style-frosted {
 	--frost-width: 90px;
-	--ice-width: 170px;
 	border: 0;
 	border-radius: 0;
 	box-shadow: inset 0 0 90px color-mix(in srgb, var(--wp--preset--color--white) 28%, transparent);
 }
 
-.wp-block-cover.is-style-frosted::before,
-.wp-block-cover.is-style-frosted::after {
+.wp-block-cover.is-style-frosted::before {
 	z-index: 0;
 }
 
+/* Couverture : bord givré uniquement, sans les motifs de flocons */
 .wp-block-cover.is-style-frosted::after {
-	background-size: 300px 300px;
+	display: none;
 }
