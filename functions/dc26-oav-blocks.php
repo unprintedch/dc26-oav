@@ -32,6 +32,11 @@ add_action('init', function (): void {
         'name'  => 'frosted',
         'label' => __('Givré', 'dc26-oav'),
     ]);
+
+    register_block_style('core/cover', [
+        'name'  => 'frosted',
+        'label' => __('Givré', 'dc26-oav'),
+    ]);
 });
 
 /**
