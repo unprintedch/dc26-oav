@@ -59,25 +59,29 @@
 		linear-gradient(to left, #000, transparent var(--ice-width));
 }
 
-/* Couverture : cadre givré plein pourtour, au-dessus de l'image et sous le contenu */
+/*
+ * Couverture : cadre givré léger plein pourtour, sans motifs.
+ * Il passe AU-DESSUS de l'en-tête fixe (z-index 1000) pour dépasser le menu :
+ * pas de flou (le menu reste net) et pointer-events: none (tout reste cliquable).
+ * La Couverture ne crée plus de contexte d'empilement (isolation: auto).
+ */
 .wp-block-cover.is-style-frosted {
-	--frost-width: 90px;
+	--frost-width: 70px;
+	isolation: auto;
 	border: 0;
 	border-radius: 0;
-	box-shadow: inset 0 0 90px color-mix(in srgb, var(--wp--preset--color--white) 30%, transparent);
+	box-shadow: none;
 }
 
-/* Couverture : bord givré uniquement, sans les motifs de flocons */
 .wp-block-cover.is-style-frosted::after {
 	display: none;
 }
 
-/* Au-dessus de l'image et du voile de la Couverture, sous le contenu (et la neige) */
 .wp-block-cover.is-style-frosted::before {
-	z-index: 1;
-	background-color: color-mix(in srgb, var(--wp--preset--color--white) 40%, transparent);
-	-webkit-backdrop-filter: blur(14px) saturate(130%);
-	backdrop-filter: blur(14px) saturate(130%);
+	z-index: 1001;
+	background-color: color-mix(in srgb, var(--wp--preset--color--white) 26%, transparent);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
 }
 
 .wp-block-cover.is-style-frosted > .wp-block-cover__inner-container {
